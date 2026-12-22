@@ -509,6 +509,15 @@ own changelog up to the fork point continues below, unchanged.
 - `Digest::combine` wraps the byte count instead of overflowing, and the
   public table generators assert their width.
 
+### Checksum CLI
+
+- `checksum` masks its result to the algorithm's width, prints lower-case
+  hex padded to that width (`0x0376e6e7`, `0x0ce9e46c`), and adds
+  `--format base64` over the big-endian checksum bytes (RFC 4648). New
+  `params_for_algorithm` and `width_for_algorithm` expose the catalogue
+  metadata the formatting uses. Requested in crc-fast#45 by MrCreosote;
+  implemented in the crc-fast-rust fork. See 1.16.0.
+
 ### CRC-5, CRC-8 and CRC-31
 
 - All catalogued variants of CRC-5, CRC-8 and CRC-31 are supported, with
@@ -517,6 +526,19 @@ own changelog up to the fork point continues below, unchanged.
   fallback elsewhere; `CrcAlgorithm`, the C enum and the C header gain their
   variants, and `checksum_combine`, `CrcCombine` and `Digest` handle the
   narrow widths. From the crc-fast-rust fork (see CONTRIBUTORS.md). See 1.14.0.
+
+## 1.16.0 - 2026-12-22
+
+### Added
+
+- `params_for_algorithm` and `width_for_algorithm` return an algorithm's
+  catalogue parameters and width in bits.
+- `checksum --format base64` prints the checksum's big-endian bytes in
+  standard RFC 4648 Base64. Hex output is now masked to the algorithm's
+  width and zero-padded to whole hex digits (`0x0376e6e7` for CRC-32/MPEG-2,
+  `0x19` for CRC-5/USB); decimal output is masked too. Requested in
+  crc-fast#45 by MrCreosote; implemented in the crc-fast-rust fork and
+  credited in CONTRIBUTORS.md.
 
 ## 1.15.0 - 2026-12-22
 
