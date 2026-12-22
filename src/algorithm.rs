@@ -13,7 +13,12 @@
 //! The main entry point is the `update` function, which takes the current CRC state,
 //! the input data, CRC parameters, and architecture-specific operations.
 
-#![cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "aarch64"))]
+#![cfg(any(
+    target_arch = "x86",
+    target_arch = "x86_64",
+    target_arch = "aarch64",
+    all(target_arch = "wasm32", target_feature = "simd128")
+))]
 
 use crate::consts::CRC_CHUNK_SIZE;
 use crate::enums::{DataChunkProcessor, Reflector};
@@ -174,6 +179,7 @@ where
 /// # Safety
 ///
 /// `bytes` must be shorter than 128 bytes.
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 #[cfg_attr(not(debug_assertions), inline(always))]
 #[cfg_attr(debug_assertions, inline(never))]
 pub(crate) unsafe fn update_short<T: ArchOps, W: EnhancedCrcWidth>(
